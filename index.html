@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayoub Store - Trendy Outfits</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #e50914; /* اللون الأحمر المقتبس من التصميم */
+      --bg-main: #121212;
+      --bg-card: #1e1e1e;
+      --bg-nav: #1a1a1a;
+      --text-main: #ffffff;
+      --text-sub: #b3b3b3;
+      --border-color: #333333;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-nav: #ffffff;
+      --text-main: #111111;
+      --text-sub: #666666;
+      --border-color: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 50px;
+    }
+
+    /* Top Banner Announcement */
+    .announcement-bar {
+      background-color: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .menu-btn {
+      font-size: 1.4rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-main);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    /* Primary Category Tabs (Red Accent Bar Underneath) */
+    .categories-bar {
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      background-color: var(--bg-nav);
+      border-top: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      position: relative;
+      border: none;
+      background: none;
+    }
+
+    .cat-item.active, .cat-item:hover {
+      color: var(--text-main);
+    }
+
+    .cat-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 80%;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Sub Categories (Filter Options: Shirts, Pants, Shoes) */
+    .sub-categories {
+      display: flex;
+      gap: 10px;
+      padding: 10px 20px;
+      overflow-x: auto;
+      background-color: var(--bg-main);
+    }
+
+    .sub-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Sidebar Overlay & Menu */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 200;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -300px; /* Default RTL placement */
+      width: 280px;
+      height: 100%;
+      background-color: var(--bg-card);
+      z-index: 201;
+      transition: right 0.3s ease, left 0.3s ease;
+      padding: 20px;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+    }
+
+    html[dir="ltr"] .sidebar {
+      right: auto;
+      left: -300px;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    html[dir="ltr"] .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 15px;
+    }
+
+    .sidebar-menu a, .control-btn {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: inherit;
+      cursor: pointer;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background-color: var(--border-color);
+      margin: 15px 0;
+    }
+
+    /* Container & Product Grid */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    .promo-banner {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #1e1e1e, #333);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      border: 1px solid var(--border-color);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #2a2a2a;
+    }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .whatsapp-btn {
+      margin-top: auto;
+      background-color: #25D366;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Contact Direct Header */
+    .contact-info-bar {
+      text-align: center;
+      padding: 10px;
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announcement-bar" id="announcement">
+    🔥 التوصيل متوفر لـ 58 ولاية - التخفيضات مستمرة!
+  </div>
+
+  <!-- Main Navigation -->
+  <header>
+    <div class="main-header">
+      <div class="header-left">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="logo">OUTFIT<span>STORE</span></div>
+      </div>
+      <div>
+        <i class="fa-solid fa-bag-shopping" style="font-size: 1.2rem;"></i>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="categories-bar">
+      <button class="cat-item active" onclick="filterCategory('all', this)" id="tab-all">كل المنتجات</button>
+      <button class="cat-item" onclick="filterCategory('men', this)" id="tab-men">رجال (Men)</button>
+      <button class="cat-item" onclick="filterCategory('women', this)" id="tab-women">نساء (Women)</button>
+      <button class="cat-item" onclick="filterCategory('classic', this)" id="tab-classic">كلاسيك (Classic)</button>
+    </div>
+  </header>
+
+  <!-- Sub-Categories (Shirt, Pants, Shoes) -->
+  <div class="sub-categories" id="subCategories">
+    <button class="sub-btn active" onclick="filterSub('all', this)" id="sub-all">الكل</button>
+    <button class="sub-btn" onclick="filterSub('shirt', this)" id="sub-shirt">قمصان (Shirts)</button>
+    <button class="sub-btn" onclick="filterSub('pants', this)" id="sub-pants">سراويل (Pants)</button>
+    <button class="sub-btn" onclick="filterSub('shoes', this)" id="sub-shoes">أحذية (Shoes)</button>
+  </div>
+
+  <!-- Sidebar Menu Layer -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3 id="menu-title">القائمة</h3>
+      <button class="close-btn" onclick="toggleSidebar()">&times;</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li>
+        <button class="control-btn" onclick="toggleTheme()">
+          <i class="fa-solid fa-moon"></i> <span id="theme-text">الوضع الداكن / الفاتح</span>
+        </button>
+      </li>
+      <li class="sidebar-divider"></li>
+      <li><strong><i class="fa-solid fa-globe"></i> <span id="lang-title">اللغة / Language</span></strong></li>
+      <li><button class="control-btn" onclick="changeLanguage('ar')">العربية (Arabic)</button></li>
+      <li><button class="control-btn" onclick="changeLanguage('fr')">Français (French)</button></li>
+      <li><button class="control-btn" onclick="changeLanguage('en')">English</button></li>
+      <li class="sidebar-divider"></li>
+      <li><a href="#"><i class="fa-solid fa-truck"></i> <span id="menu-shipping">متابعة الطلب</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-headset"></i> <span id="menu-support">الدعم الفني</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="container">
+
+    <!-- Direct Phone Call Bar -->
+    <div class="contact-info-bar">
+      📞 <span id="call-text">طلب مباشر عبر الهاتف:</span> <strong>123456789</strong>
+    </div>
+
+    <!-- Promo Banner Slider / Config -->
+    <div class="promo-banner">
+      <h2 id="banner-title">تشكيلة الأوتفيت الجديدة 2026</h2>
+      <p id="banner-sub">اختر أسلوبك الخاص بأفضل الأسعار</p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Products generated dynamically via JS -->
+    </div>
+  </div>
+
+  <script>
+    // Database for products (Easy to maintain & update)
+    const products = [
+      { id: 1, title: 'قميص رجالي أنيق', cat: 'men', sub: 'shirt', price: '2800 دج', img: 'men-shirt.jpg' },
+      { id: 2, title: 'سروال جينز كاجوال', cat: 'men', sub: 'pants', price: '3500 دج', img: 'men-pants.jpg' },
+      { id: 3, title: 'حذاء رياضي كلاسيك', cat: 'men', sub: 'shoes', price: '4200 دج', img: 'men-shoes.jpg' },
+      { id: 4, title: 'فستان نسائي كلاسيك', cat: 'women', sub: 'shirt', price: '5200 دج', img: 'women-dress.jpg' },
+      { id: 5, title: 'حذاء كعب نسائي', cat: 'women', sub: 'shoes', price: '3900 دج', img: 'women-shoes.jpg' },
+      { id: 6, title: 'بدلة كلاسيك رسمية', cat: 'classic', sub: 'shirt', price: '8900 دج', img: 'classic-suit.jpg' },
+      { id: 7, title: 'حذاء جلد كلاسيك', cat: 'classic', sub: 'shoes', price: '4800 دج', img: 'classic-shoes.jpg' }
+    ];
+
+    let currentCat = 'all';
+    let currentSub = 'all';
+
+    // Translations Dict
+    const translations = {
+      ar: {
+        announcement: "🔥 التوصيل متوفر لـ 58 ولاية - التخفيضات مستمرة!",
+        tabAll: "كل المنتجات",
+        tabMen: "رجال",
+        tabWomen: "نساء",
+        tabClassic: "كلاسيك",
+        subAll: "الكل",
+        subShirt: "قمصان",
+        subPants: "سراويل",
+        subShoes: "أحذية",
+        menuTitle: "القائمة",
+        themeText: "تغيير الوضع",
+        langTitle: "اللغة",
+        shipping: "متابعة الطلب",
+        support: "الدعم الفني",
+        callText: "طلب مباشر عبر الهاتف:",
+        bannerTitle: "تشكيلة الأوتفيت الجديدة 2026",
+        bannerSub: "اختر أسلوبك الخاص بأفضل الأسعار",
+        buyBtn: "اطلب الآن"
+      },
+      fr: {
+        announcement: "🔥 Livraison disponible sur 58 Wilayas!",
+        tabAll: "Tous les produits",
+        tabMen: "Hommes",
+        tabWomen: "Femmes",
+        tabClassic: "Classique",
+        subAll: "Tout",
+        subShirt: "Chemises",
+        subPants: "Pantalons",
+        subShoes: "Chaussures",
+        menuTitle: "Menu",
+        themeText: "Mode Sombre/Clair",
+        langTitle: "Langue",
+        shipping: "Suivi de commande",
+        support: "Support technique",
+        callText: "Commande directe par tel:",
+        bannerTitle: "Nouvelle Collection Outfits 2026",
+        bannerSub: "Choisissez votre style au meilleur prix",
+        buyBtn: "Commander"
+      },
+      en: {
+        announcement: "🔥 Shipping available to all 58 provinces!",
+        tabAll: "All Products",
+        tabMen: "Men",
+        tabWomen: "Women",
+        tabClassic: "Classic",
+        subAll: "All",
+        subShirt: "Shirts",
+        subPants: "Pants",
+        subShoes: "Shoes",
+        menuTitle: "Menu",
+        themeText: "Toggle Theme",
+        langTitle: "Language",
+        shipping: "Track Order",
+        support: "Customer Support",
+        callText: "Direct phone order:",
+        bannerTitle: "New Outfit Collection 2026",
+        bannerSub: "Choose your unique style",
+        buyBtn: "Order Now"
+      }
+    };
+
+    // Render Products Grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      const filtered = products.filter(p => {
+        const matchCat = (currentCat === 'all' || p.cat === currentCat);
+        const matchSub = (currentSub === 'all' || p.sub === currentSub);
+        return matchCat && matchSub;
+      });
+
+      filtered.forEach(p => {
+        // WhatsApp Link Generator
+        const waMessage = encodeURIComponent(`السلام عليكم، أريد طلب المنتج: ${p.title} - السعر: ${p.price}`);
+        const waUrl = `https://api.whatsapp.com/send?phone=12345678&text=${waMessage}&app_absent=abcdefg`;
+
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" class="product-img" onerror="this.src='https://via.placeholder.com/300x300?text=Outfit+Image'">
+          <div class="product-info">
+            <div class="product-title">${p.title}</div>
+            <div class="product-price">${p.price}</div>
+            <a href="${waUrl}" target="_blank" class="whatsapp-btn">
+              <i class="fa-brands fa-whatsapp"></i> <span class="buy-label">اطلب الآن</span>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filters logic
+    function filterCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function filterSub(sub, btn) {
+      currentSub = sub;
+      document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    // Sidebar & Theme Functions
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('open');
+      overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    // Multi-Language System
+    function changeLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('announcement').innerText = t.announcement;
+      document.getElementById('tab-all').innerText = t.tabAll;
+      document.getElementById('tab-men').innerText = t.tabMen;
+      document.getElementById('tab-women').innerText = t.tabWomen;
+      document.getElementById('tab-classic').innerText = t.tabClassic;
+
+      document.getElementById('sub-all').innerText = t.subAll;
+      document.getElementById('sub-shirt').innerText = t.subShirt;
+      document.getElementById('sub-pants').innerText = t.subPants;
+      document.getElementById('sub-shoes').innerText = t.subShoes;
+
+      document.getElementById('menu-title').innerText = t.menuTitle;
+      document.getElementById('theme-text').innerText = t.themeText;
+      document.getElementById('lang-title').innerText = t.langTitle;
+      document.getElementById('menu-shipping').innerText = t.shipping;
+      document.getElementById('menu-support').innerText = t.support;
+
+      document.getElementById('call-text').innerText = t.callText;
+      document.getElementById('banner-title').innerText = t.bannerTitle;
+      document.getElementById('banner-sub').innerText = t.bannerSub;
+
+      document.querySelectorAll('.buy-label').forEach(el => el.innerText = t.buyBtn);
+
+      toggleSidebar();
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body>
+</html>
